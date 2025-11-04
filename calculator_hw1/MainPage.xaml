@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="calculator_hw1.MainPage"
+             Title="Basit MAUI Hesap Makinesi"
+             Padding="20">
+
+    <VerticalStackLayout Spacing="15" VerticalOptions="Center">
+
+        <!-- 1. Sonuç Ekranı (Label) -->
+        <Label x:Name="ResultLabel"
+               Text="0"
+               FontSize="36"
+               FontAttributes="Bold"
+               TextColor="#333333"
+               HorizontalOptions="End"
+               Margin="0, 0, 0, 10"/>
+
+        <!-- 2. Sayı Giriş Kutusu (TextBox) -->
+        <Entry x:Name="NumberEntry"
+               Placeholder="Sayıyı girin"
+               Keyboard="Numeric"
+               FontSize="24"
+               TextColor="#1A1A1A"
+               HorizontalTextAlignment="End"
+               HeightRequest="50"
+               BackgroundColor="#F0F0F0"
+               ClearButtonVisibility="WhileEditing"/>
+
+        <!-- 3. Butonlar (Yatay Düzen) -->
+        <Grid ColumnDefinitions="*, *, *, *, *"
+              RowDefinitions="Auto"
+              ColumnSpacing="10">
+
+            <!-- İşlem Butonları -->
+            <Button Text="+" Grid.Column="0" Clicked="OnOperatorClicked" Style="{StaticResource OperatorButtonStyle}"/>
+            <Button Text="-" Grid.Column="1" Clicked="OnOperatorClicked" Style="{StaticResource OperatorButtonStyle}"/>
+            <Button Text="×" Grid.Column="2" Clicked="OnOperatorClicked" Style="{StaticResource OperatorButtonStyle}"/>
+            <Button Text="÷" Grid.Column="3" Clicked="OnOperatorClicked" Style="{StaticResource OperatorButtonStyle}"/>
+            
+            <!-- Eşittir Butonu -->
+            <Button Text="=" Grid.Column="4" Clicked="OnEqualsClicked" Style="{StaticResource EqualsButtonStyle}"/>
+            
+        </Grid>
+        
+        <!-- Buton Stilleri -->
+        <VerticalStackLayout.Resources>
+            <Style TargetType="Button" x:Key="OperatorButtonStyle">
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="BackgroundColor" Value="#4CAF50"/>
+                <Setter Property="CornerRadius" Value="8"/>
+                <Setter Property="HeightRequest" Value="50"/>
+            </Style>
+            <Style TargetType="Button" x:Key="EqualsButtonStyle">
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="BackgroundColor" Value="#2196F3"/>
+                <Setter Property="CornerRadius" Value="8"/>
+                <Setter Property="HeightRequest" Value="50"/>
+            </Style>
+        </VerticalStackLayout.Resources>
+
+    </VerticalStackLayout>
+</ContentPage>
